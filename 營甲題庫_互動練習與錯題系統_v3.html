@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>營造業甲種職業安全衛生業務主管｜互動式智慧題庫與錯題本</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-hover: #1d4ed8;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #d97706;
+    --warning-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+  header h1 { margin: 0 0 0.25rem 0; font-size: 1.35rem; }
+  header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+  .container {
+    max-width: 960px;
+    margin: 1.25rem auto;
+    padding: 0 1rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .stat-value { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+  .stat-value.danger { color: var(--danger); }
+  .stat-value.success { color: var(--success); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); }
+  .toolbar {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .toolbar-group { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  select, button, input[type="file"] {
+    font-family: inherit;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  button.primary {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    font-weight: 600;
+  }
+  button.primary:hover { background: var(--primary-hover); }
+  button.danger-btn {
+    background: #fff;
+    color: var(--danger);
+    border-color: #fca5a5;
+  }
+  button.danger-btn:hover { background: var(--danger-bg); }
+  button.active-tab {
+    background: #eff6ff;
+    border-color: var(--primary);
+    color: var(--primary);
+    font-weight: 600;
+  }
+  .quiz-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    margin-bottom: 1.25rem;
+  }
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+  }
+  .badge {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 600;
+  }
+  .badge.multi { background: #fef3c7; color: #92400e; }
+  .badge.wrong-badge { background: var(--danger-bg); color: var(--danger); }
+  .q-text {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+  }
+  .options { display: flex; flex-direction: column; gap: 0.6rem; }
+  .option-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+  .option-item.selected { border-color: var(--primary); background: #eff6ff; }
+  .option-item.correct { border-color: var(--success); background: var(--success-bg); }
+  .option-item.incorrect { border-color: var(--danger); background: var(--danger-bg); }
+  .option-num {
+    min-width: 26px; height: 26px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.85rem;
+  }
+  .option-item.selected .option-num { background: var(--primary); color: #fff; }
+  .option-item.correct .option-num { background: var(--success); color: #fff; }
+  .option-item.incorrect .option-num { background: var(--danger); color: #fff; }
+  .feedback {
+    margin-top: 1rem;
+    padding: 0.85rem 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--success-bg); color: var(--success); }
+  .feedback.err { background: var(--danger-bg); color: var(--danger); }
+  .nav-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .import-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.25rem;
+    display: none;
+  }
+  .import-panel.show { display: block; }
+  textarea {
+    width: 100%;
+    min-height: 140px;
+    padding: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    margin: 0.5rem 0;
+  }
+  .mistake-list-item {
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 0;
+  }
+  .mistake-list-item:last-child { border-bottom: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛡️ 營造業甲種職業安全衛生業務主管｜互動練習與錯題追蹤系統</h1>
+  <p>支援單選／複選自動判題、錯題自動收錄與次數統計、本機離線永久保存、題庫批量匯入</p>
+</header>
+
+<div class="container">
+  <!-- 統計儀表板 -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value" id="statTotal">0</div>
+      <div class="stat-label">題庫總題數</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value success" id="statDone">0</div>
+      <div class="stat-label">已練習題數</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value danger" id="statWrong">0</div>
+      <div class="stat-label">待複習錯題數</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="statAccuracy">0%</div>
+      <div class="stat-label">累計答對率</div>
+    </div>
+  </div>
+
+  <!-- 控制列 -->
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <button id="modeAllBtn" class="active-tab" onclick="setMode('all')">📖 全部題庫</button>
+      <button id="modeWrongBtn" onclick="setMode('wrong')">📕 錯題特訓 (<span id="wrongBadgeCount">0</span>)</button>
+      <button id="modeRandomBtn" onclick="setMode('random')">🎲 隨機 20 題模擬</button>
+      <button id="viewMistakesBtn" onclick="toggleMistakeList()">📋 錯題總覽表</button>
+    </div>
+    <div class="toolbar-group">
+      <select id="categoryFilter" onchange="applyFilter()">
+        <option value="ALL">所有科目分類</option>
+      </select>
+      <button onclick="toggleImportPanel()">➕ 匯入更多題庫</button>
+    </div>
+  </div>
+
+  <!-- 題庫匯入與資料備份面板 -->
+  <div class="import-panel" id="importPanel">
+    <h3 style="margin-top:0;">📥 擴充題庫 / 備份錯題紀錄</h3>
+    <p style="font-size:0.88rem;color:var(--muted);margin:0.25rem 0 0.75rem;">
+      可直接貼上你雲端硬碟 Word／Google 文件中的題目文字（支援有／無題號、跨行折行、<code>(3) 題目... ①選項1 ②選項2 ③選項3 ④選項4</code> 或 <code>答案：(4)｜題目... ①...</code> 格式），系統會自動解析並存入瀏覽器！
+    </p>
+    <div style="display:flex;gap:0.5rem;margin-bottom:0.5rem;flex-wrap:wrap;">
+      <input type="text" id="importCatInput" placeholder="輸入科目分類名稱（例如：22000 職業安全管理甲級）" style="flex:1;min-width:220px;padding:0.45rem 0.75rem;border:1px solid var(--border);border-radius:8px;">
+      <button class="primary" onclick="parseAndImportText()">解析並加入題庫</button>
+    </div>
+    <textarea id="importTextArea" placeholder="在此貼上題庫文字..."></textarea>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;">
+      <button onclick="exportProgress()">💾 匯出學習與錯題紀錄 (JSON)</button>
+      <label style="display:inline-block;padding:0.45rem 0.85rem;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.9rem;">
+        📂 匯入紀錄檔 <input type="file" accept=".json" style="display:none;" onchange="importProgress(event)">
+      </label>
+      <button class="danger-btn" onclick="resetMistakes()">🗑️ 清空錯題紀錄</button>
+    </div>
+  </div>
+
+  <!-- 錯題總覽列表 -->
+  <div class="quiz-card" id="mistakeListCard" style="display:none;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+      <h3 style="margin:0;">📕 錯題本清單（按錯誤次數排序）</h3>
+      <button onclick="toggleMistakeList()">返回作答</button>
+    </div>
+    <div id="mistakeListContainer"></div>
+  </div>
+
+  <!-- 主作答卡片 -->
+  <div class="quiz-card" id="quizContainer">
+    <div class="q-meta">
+      <span class="badge" id="qCatBadge">科目</span>
+      <span class="badge" id="qTypeBadge">單選題</span>
+      <span class="badge wrong-badge" id="qWrongCountBadge" style="display:none;">曾錯 0 次</span>
+      <span style="margin-left:auto;color:var(--muted);" id="qProgressText">第 1 / 1 題</span>
+    </div>
+    <div class="q-text" id="qText">載入題目中...</div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="feedback" id="feedbackBox"></div>
+
+    <div class="nav-actions">
+      <div style="display:flex;gap:0.5rem;">
+        <button onclick="prevQuestion()">⬅️ 上一題</button>
+        <button id="submitBtn" class="primary" onclick="submitAnswer()">確認送出</button>
+        <button onclick="nextQuestion()">下一題 ➡️</button>
+      </div>
+      <div>
+        <button id="removeWrongBtn" class="danger-btn" style="display:none;" onclick="markAsMastered()">✅ 已學會，移出錯題本</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// 內建精選核心題庫（涵蓋營甲重點法規、計畫管理、共同科目與專業課程）
+const DEFAULT_QUESTIONS = [
+  // 22000 職業安全管理（甲級）
+  { id: "22000-01-1", cat: "22000 職業安全管理(甲級)", q: "依勞動檢查法之規定，中央主管機關公告宣導勞動檢查方針之時機，為年度開始前幾個月為之？", opts: ["3", "4", "5", "6"], ans: "4" },
+  { id: "22000-01-2", cat: "22000 職業安全管理(甲級)", q: "事業單位對於勞動檢查之結果，依勞動檢查法規定，應於違規場所公告幾日以上？", opts: ["5", "7", "10", "14"], ans: "2" },
+  { id: "22000-01-3", cat: "22000 職業安全管理(甲級)", q: "勞工因職業災害而致死亡，雇主應依勞動基準法規定給予罹災家屬幾個月之平均工資死亡補償？", opts: ["5", "15", "40", "50"], ans: "3" },
+  { id: "22000-01-10", cat: "22000 職業安全管理(甲級)", q: "事業單位對勞動檢查機構所發檢查結果通知書有異議時，依勞動檢查法規定應於通知書送達之次日起多少日內，以書面敘明理由向勞動檢查機構提出？", opts: ["7", "10", "15", "30"], ans: "2" },
+  { id: "22000-01-17", cat: "22000 職業安全管理(甲級)", q: "工作場所有立即發生危險之虞時，何人應即令停止作業，並使勞工退避至安全場所？", opts: ["業主或雇主", "雇主或工作場所負責人", "工作場所負責人或部門主管", "部門主管或作業主管"], ans: "2" },
+  { id: "22000-01-20", cat: "22000 職業安全管理(甲級)", q: "有關事業單位發生勞工死亡之職業災害後之處理，下列所述雇主之作為何者有誤？", opts: ["非經許可不得移動或破壞現場", "應實施調查、分析及作成紀錄", "應於8小時內通報勞動檢查機構", "如已報告勞動檢查機構，則得免於當月職業災害統計月報表中陳報"], ans: "4" },
+  { id: "22000-01-21", cat: "22000 職業安全管理(甲級)", q: "依職業安全衛生管理辦法規定，第一類事業單位勞工人數在幾人以上者，應設直接隸屬雇主之專責一級管理單位？", opts: ["30", "50", "100", "200"], ans: "3" },
+  { id: "22000-01-24", cat: "22000 職業安全管理(甲級)", q: "事業單位與承攬人、再承攬人分別僱用勞工共同作業時，為防止職業災害，工作場所之連繫與調整之措施，屬下列何者之職責？", opts: ["原事業單位", "承攬人", "再承攬人", "關係事業"], ans: "1" },
+  { id: "22000-01-29", cat: "22000 職業安全管理(甲級)", q: "雇主架設之通道，有墜落之虞之場所，依職業安全衛生設施規則規定，應置備高度多少公分以上之堅固扶手？", opts: ["50", "65", "70", "75"], ans: "4" },
+  { id: "22000-01-30", cat: "22000 職業安全管理(甲級)", q: "依職業安全衛生設施規則規定，固定梯之頂端應突出板面多少公分以上？", opts: ["10", "30", "60", "90"], ans: "3" },
+  { id: "22000-01-55", cat: "22000 職業安全管理(甲級)", q: "依職業安全衛生管理辦法規定，營造工程之施工架每隔多少時間應定期實施自動檢查一次？", opts: ["每天", "每週", "每月", "每年"], ans: "2" },
+  { id: "22000-01-60", cat: "22000 職業安全管理(甲級)", q: "依職業安全衛生管理辦法規定，職業安全衛生委員會置委員7人以上，勞工代表應佔委員人數多少比例以上？", opts: ["1/5", "1/4", "1/3", "1/2"], ans: "3" },
+  { id: "22000-01-79", cat: "22000 職業安全管理(甲級)", q: "依危險性工作場所審查及檢查辦法規定，從事高度在80公尺以上建築工程之工作場所，屬下列何種危險性工作場所？", opts: ["甲類", "乙類", "丙類", "丁類"], ans: "4" },
+  { id: "22000-01-85", cat: "22000 職業安全管理(甲級)", q: "依營造安全衛生設施標準規定，以活動式踏板構築施工架之工作臺時，支撐點至少應在幾處以上？", opts: ["2", "3", "4", "5"], ans: "2" },
+  { id: "22000-01-90", cat: "22000 職業安全管理(甲級)", q: "依營造安全衛生設施標準規定，露天開挖垂直深度超過多少公尺，即應設擋土支撐？", opts: ["1.0", "1.5", "2.0", "2.5"], ans: "2" },
+  { id: "22000-01-96", cat: "22000 職業安全管理(甲級)", q: "依營造安全衛生設施標準之規定，安全帶或安全母索繫固之錨錠，至少應能承受下列每人多少公斤以上之拉力？", opts: ["1200", "1300", "2200", "2300"], ans: "4" },
+  { id: "22000-01-98", cat: "22000 職業安全管理(甲級)", q: "依營造安全衛生設施標準規定，雇主對於高度在多少公尺以上之施工架構築，應由專任工程人員事先以預期施工時之最大荷重，依結構力學原理妥為設計？", opts: ["3", "5", "7", "9"], ans: "2" },
+  { id: "22000-01-100", cat: "22000 職業安全管理(甲級)", q: "依營造安全衛生設施標準規定，雇主對於框式鋼管式施工架之構築，其最上層及每隔幾層應設置水平樑？", opts: ["3", "4", "5", "6"], ans: "3" },
+  { id: "22000-01-139", cat: "22000 職業安全管理(甲級)", q: "依職業安全衛生設施規則規定，雇主對勞工於石綿板、鐵皮板、瓦、木板、茅草、塑膠等易踏穿材料構築之屋頂及雨遮從事作業時，為防止勞工踏穿墜落，應於屋架上設置適當強度，且寬度在多少公分以上之踏板或裝設安全護網？", opts: ["30", "40", "50", "60"], ans: "1" },
+  { id: "22000-01-M1", cat: "22000 職業安全管理(甲級)", q: "【複選】依營造安全衛生設施標準規定，下列那些為施工架組配作業主管之辦理事項？", opts: ["檢查材料", "督導工程進度", "監督勞工作業", "監督安全帽、安全帶之使用"], ans: "134" },
+  { id: "22000-01-M2", cat: "22000 職業安全管理(甲級)", q: "【複選】事業單位發生職業安全衛生法第37條第2項規定之職業災害時，除必要之急救、搶救外，雇主非經下列那些機構或機關許可，不得移動或破壞現場？", opts: ["警察人員", "地方主管機關", "勞動檢查機構", "司法機關"], ans: "34" },
+
+  // 22100 職業衛生管理（甲級）
+  { id: "22100-01-6", cat: "22100 職業衛生管理(甲級)", q: "依危險性工作場所審查及檢查辦法規定，丁類危險性工作場所應於使勞工作業多少日前，向當地勞動檢查機構申請審查合格？", opts: ["30", "45", "60", "90"], ans: "1" },
+  { id: "22100-01-51", cat: "22100 職業衛生管理(甲級)", q: "依缺氧症預防規則規定，缺氧係指空氣中氧氣含量未滿百分之多少？", opts: ["16", "18", "20", "21"], ans: "2" },
+  { id: "22100-01-52", cat: "22100 職業衛生管理(甲級)", q: "進入局限空間作業前，必須確認氧濃度在 18％以上及硫化氫濃度在多少 ppm 以下，才可使勞工進入工作？", opts: ["10", "20", "50", "100"], ans: "1" },
+  { id: "22100-01-97", cat: "22100 職業衛生管理(甲級)", q: "依營造安全衛生設施標準規定，雇主設置護欄其上欄杆及中間欄杆高度應為多少公分？", opts: ["95公分上欄杆、25公分中間欄杆", "85公分上欄杆、25公分中間欄杆", "95公分上欄杆、45公分中間欄杆", "85公分上欄杆、45公分中間欄杆"], ans: "3" },
+  { id: "22100-01-99", cat: "22100 職業衛生管理(甲級)", q: "依營造安全衛生設施標準規定，雇主對於高度 2 公尺以上之工作場所，勞工作業有墜落之虞者，應訂定墜落災害防止計畫，依風險控制之先後順序規劃，下列何項屬正確之風險控制先後順序？(a.設置護欄、護蓋 b.經由設計或工法之選擇，儘量使勞工於地面完成作業 c.優先施作永久構造物之上下設備或防墜設施 d.使勞工佩掛安全帶 e.張掛安全網)", opts: ["abcde", "abced", "bcead", "bcaed"], ans: "4" },
+  { id: "22100-01-103", cat: "22100 職業衛生管理(甲級)", q: "依營造安全衛生設施標準規定，雇主設置之任何型式之護欄，其杆柱及任何杆件之強度及錨錠，應使整個護欄具有抵抗於上欄杆之任何一點，於任何方向加以多少公斤之荷重，而無顯著變形之強度？", opts: ["65", "75", "85", "90"], ans: "2" },
+  { id: "22100-01-105", cat: "22100 職業衛生管理(甲級)", q: "依營造安全衛生設施標準規定，勞工於高度 2 公尺以上施工架上從事作業時，應供給足夠強度之工作臺，且工作臺應以寬度多少公分以上並舖滿密接之踏板？", opts: ["30", "35", "40", "45"], ans: "3" },
+  { id: "22100-01-120", cat: "22100 職業衛生管理(甲級)", q: "依高架作業勞工保護措施標準規定，所稱高架作業，係指雇主使勞工從事之作業，已依規定設置平台、護欄等設備，並採取防止墜落之必要安全措施，其高度在多少公尺以上？", opts: ["2", "3", "4", "5"], ans: "4" },
+  { id: "22100-01-M1", cat: "22100 職業衛生管理(甲級)", q: "【複選】依危險性工作場所審查及檢查辦法規定，下列那些屬丁類危險性工作場所？", opts: ["建築物頂樓樓板高度在80公尺以上之建築工程", "模板支撐高度在5公尺以上之工程", "單跨橋梁之橋墩跨距在75公尺以上或多跨橋梁之橋墩跨距在50公尺以上之橋梁工程", "長度500公尺未有豎坑之隧道工程"], ans: "13" },
+
+  // 22200 職業安全衛生管理（乙級）
+  { id: "22200-01-115", cat: "22200 職業安全衛生管理(乙級)", q: "勞工人數在 100 人以上之營造業事業單位，擔任營造業職業安全衛生業務主管者應受何種營造業安全衛生業務主管教育訓練？", opts: ["甲種", "乙種", "丙種", "丁種"], ans: "1" },
+  { id: "22200-01-169", cat: "22200 職業安全衛生管理(乙級)", q: "依營造安全衛生設施標準規定，框式施工架(高度未滿5公尺者除外)設置與建築物連接之壁連座，其垂直方向之間距應為多少公尺以下？", opts: ["2", "5", "8", "9"], ans: "4" },
+  { id: "22200-01-173", cat: "22200 職業安全衛生管理(乙級)", q: "依營造安全衛生設施標準規定，雇主以木材為模板支撐之支柱，木材以連接方式使用時，每一支柱最多僅能有幾處接頭？", opts: ["1", "2", "3", "4"], ans: "1" },
+  { id: "22200-01-175", cat: "22200 職業安全衛生管理(乙級)", q: "依營造安全衛生設施標準規定，雇主對於高度在多少公尺以上之鋼構建築物之組立作業，應指派鋼構組配作業主管於作業現場指揮勞工作業？", opts: ["1", "3", "5", "7"], ans: "3" },
+  { id: "22200-01-216", cat: "22200 職業安全衛生管理(乙級)", q: "有危害勞工之虞之局限空間作業，下列敘述何者有誤？", opts: ["應經雇主、工作場所負責人或現場作業主管簽署後始得進入", "作業區域超出監視人員目視範圍者，應使勞工佩戴符合國家標準 CNS14253-1 同等以上規定之全身背負式安全帶及可偵測人員活動情形之裝置", "置備可以動力或機械輔助吊升之緊急救援設備", "人員許可進入之簽署紀錄應保存 1 年"], ans: "4" },
+  { id: "22200-03-M1", cat: "22200 職業安全衛生管理(乙級)", q: "【複選】下列那些為模板支撐倒塌可能之原因？", opts: ["可調鋼管支柱連接使用", "未設置足夠強度之水平繫條", "支撐底部沉陷", "可調鋼管支柱與貫材及底座、腳部未固定"], ans: "1234" },
+
+  // 90006 職業安全衛生共同科目
+  { id: "90006-15", cat: "90006 職業安全衛生共同科目", q: "從事於易踏穿材料構築之屋頂修繕作業時，應有何種作業主管在場執行主管業務？", opts: ["施工架組配", "擋土支撐組配", "屋頂", "模板支撐"], ans: "3" },
+  { id: "90006-33", cat: "90006 職業安全衛生共同科目", q: "對於墜落危險之預防設施，下列敘述何者較為妥適？", opts: ["在外牆施工架等高處作業應盡量使用繫腰式安全帶", "安全帶應確實配掛在低於足下之堅固點", "高度2m以上之邊緣之開口部分處應圍起警示帶", "高度2m以上之開口處應設護欄或安全網"], ans: "4" },
+  { id: "90006-45", cat: "90006 職業安全衛生共同科目", q: "於營造工地潮濕場所中使用電動機具，為防止感電危害，應於該電路設置何種安全裝置？", opts: ["閉關箱", "自動電擊防止裝置", "高感度高速型漏電斷路器", "高容量保險絲"], ans: "3" },
+  { id: "90006-57", cat: "90006 職業安全衛生共同科目", q: "下列何者非屬使用合梯，應符合之規定？", opts: ["合梯應具有堅固之構造", "合梯材質不得有顯著之損傷、腐蝕等", "梯腳與地面之角度應在80度以上", "有安全之防滑梯面"], ans: "3" },
+
+  // 90007 工作倫理與職業道德 & 90008 環境保護 & 90009 節能減碳
+  { id: "90007-1", cat: "90007 工作倫理與職業道德", q: "請問下列何者「不是」個人資料保護法所定義的個人資料？", opts: ["身分證號碼", "最高學歷", "綽號", "護照號碼"], ans: "3" },
+  { id: "90007-54", cat: "90007 工作倫理與職業道德", q: "貪污治罪條例所稱之「賄賂或不正利益」與公務員廉政倫理規範所稱之「餽贈財物」，其最大差異在於下列何者之有無？", opts: ["利害關係", "補助關係", "隸屬關係", "對價關係"], ans: "4" },
+  { id: "90008-17", cat: "90008 環境保護共同科目", q: "違反環境保護法律或自治條例之行政法上義務，經處分機關處停工、停業處分或處新臺幣五千元以上罰鍰者，應接受下列何種講習？", opts: ["道路交通安全講習", "環境講習", "衛生講習", "消防講習"], ans: "2" },
+  { id: "90009-2", cat: "90009 節能減碳共同科目", q: "依能源局「指定能源用戶應遵行之節約能源規定」，在正常使用條件下，公眾出入之場所其室內冷氣溫度平均值不得低於攝氏幾度？", opts: ["26", "25", "24", "22"], ans: "1" }
+];
+
+const STORAGE_KEY_QUESTIONS = "osh_quiz_questions_v1";
+const STORAGE_KEY_RECORDS = "osh_quiz_records_v1";
+
+let allQuestions = [];
+let records = {}; // { [id]: { attempts: number, wrongCount: number, isWrong: boolean, lastAnswered: string } }
+let activeList = [];
+let currentIndex = 0;
+let currentMode = "all"; // all | wrong | random
+let selectedOpts = new Set();
+let hasSubmitted = false;
+
+function init() {
+  const savedQ = localStorage.getItem(STORAGE_KEY_QUESTIONS);
+  if (savedQ) {
+    try { allQuestions = JSON.parse(savedQ); } catch(e) { allQuestions = [...DEFAULT_QUESTIONS]; }
+  } else {
+    allQuestions = [...DEFAULT_QUESTIONS];
+    localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(allQuestions));
+  }
+
+  const savedR = localStorage.getItem(STORAGE_KEY_RECORDS);
+  if (savedR) {
+    try { records = JSON.parse(savedR); } catch(e) { records = {}; }
+  }
+
+  refreshCategorySelect();
+  updateStats();
+  setMode("all");
+}
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(allQuestions));
+  localStorage.setItem(STORAGE_KEY_RECORDS, JSON.stringify(records));
+  updateStats();
+}
+
+function refreshCategorySelect() {
+  const sel = document.getElementById("categoryFilter");
+  const currentVal = sel.value;
+  const cats = [...new Set(allQuestions.map(q => q.cat))];
+  sel.innerHTML = '<option value="ALL">所有科目分類 (' + allQuestions.length + '題)</option>';
+  cats.forEach(c => {
+    const count = allQuestions.filter(q => q.cat === c).length;
+    const opt = document.createElement("option");
+    opt.value = c;
+    opt.textContent = `${c} (${count}題)`;
+    sel.appendChild(opt);
+  });
+  if (cats.includes(currentVal)) sel.value = currentVal;
+}
+
+function updateStats() {
+  const total = allQuestions.length;
+  const recValues = Object.values(records);
+  const done = recValues.filter(r => r.attempts > 0).length;
+  const wrong = recValues.filter(r => r.isWrong).length;
+  const totalAttempts = recValues.reduce((s, r) => s + (r.attempts || 0), 0);
+  const totalWrongs = recValues.reduce((s, r) => s + (r.wrongCount || 0), 0);
+  const acc = totalAttempts > 0 ? Math.max(0, Math.round(((totalAttempts - totalWrongs) / totalAttempts) * 100)) : 0;
+
+  document.getElementById("statTotal").textContent = total;
+  document.getElementById("statDone").textContent = done;
+  document.getElementById("statWrong").textContent = wrong;
+  document.getElementById("wrongBadgeCount").textContent = wrong;
+  document.getElementById("statAccuracy").textContent = acc + "%";
+}
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById("modeAllBtn").classList.toggle("active-tab", mode === "all");
+  document.getElementById("modeWrongBtn").classList.toggle("active-tab", mode === "wrong");
+  document.getElementById("modeRandomBtn").classList.toggle("active-tab", mode === "random");
+  document.getElementById("mistakeListCard").style.display = "none";
+  document.getElementById("quizContainer").style.display = "block";
+  applyFilter();
+}
+
+function applyFilter() {
+  const cat = document.getElementById("categoryFilter").value;
+  let list = cat === "ALL" ? [...allQuestions] : allQuestions.filter(q => q.cat === cat);
+
+  if (currentMode === "wrong") {
+    list = list.filter(q => records[q.id] && records[q.id].isWrong);
+  } else if (currentMode === "random") {
+    list = list.sort(() => Math.random() - 0.5).slice(0, 20);
+  }
+
+  activeList = list;
+  currentIndex = 0;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const qTextEl = document.getElementById("qText");
+  const optsEl = document.getElementById("optionsContainer");
+  const fbEl = document.getElementById("feedbackBox");
+  const removeBtn = document.getElementById("removeWrongBtn");
+  const wrongBadge = document.getElementById("qWrongCountBadge");
+
+  selectedOpts.clear();
+  hasSubmitted = false;
+  fbEl.className = "feedback";
+  fbEl.textContent = "";
+
+  if (activeList.length === 0) {
+    document.getElementById("qCatBadge").textContent = "提示";
+    document.getElementById("qTypeBadge").textContent = "無題目";
+    document.getElementById("qProgressText").textContent = "0 / 0";
+    wrongBadge.style.display = "none";
+    removeBtn.style.display = "none";
+    qTextEl.textContent = currentMode === "wrong"
+      ? "🎉 目前沒有待複習的錯題！請繼續保持或切換至「全部題庫」練習。"
+      : "此分類目前沒有題目，請切換分類或匯入新題庫。";
+    optsEl.innerHTML = "";
+    return;
+  }
+
+  const item = activeList[currentIndex];
+  const isMulti = item.ans.length > 1;
+  const rec = records[item.id];
+
+  document.getElementById("qCatBadge").textContent = item.cat;
+  document.getElementById("qTypeBadge").textContent = isMulti ? "複選題（可選多項）" : "單選題";
+  document.getElementById("qTypeBadge").className = isMulti ? "badge multi" : "badge";
+  document.getElementById("qProgressText").textContent = `第 ${currentIndex + 1} / ${activeList.length} 題`;
+
+  if (rec && rec.wrongCount > 0) {
+    wrongBadge.style.display = "inline-block";
+    wrongBadge.textContent = `累計錯 ${rec.wrongCount} 次`;
+  } else {
+    wrongBadge.style.display = "none";
+  }
+
+  removeBtn.style.display = (rec && rec.isWrong) ? "inline-block" : "none";
+  qTextEl.textContent = item.q;
+  optsEl.innerHTML = "";
+
+  const nums = ["1", "2", "3", "4"];
+  item.opts.forEach((optText, idx) => {
+    const num = nums[idx];
+    const div = document.createElement("div");
+    div.className = "option-item";
+    div.dataset.num = num;
+    div.innerHTML = `<div class="option-num">${num}</div><div>${optText}</div>`;
+    div.onclick = () => toggleOption(num, isMulti);
+    optsEl.appendChild(div);
+  });
+}
+
+function toggleOption(num, isMulti) {
+  if (hasSubmitted) return;
+  if (!isMulti) {
+    selectedOpts.clear();
+    selectedOpts.add(num);
+  } else {
+    if (selectedOpts.has(num)) selectedOpts.delete(num);
+    else selectedOpts.add(num);
+  }
+  document.querySelectorAll(".option-item").forEach(el => {
+    el.classList.toggle("selected", selectedOpts.has(el.dataset.num));
+  });
+  // 單選題點擊直接送出，提升刷題流暢度
+  if (!isMulti) {
+    submitAnswer();
+  }
+}
+
+function submitAnswer() {
+  if (activeList.length === 0 || hasSubmitted) return;
+  if (selectedOpts.size === 0) {
+    alert("請先選擇答案！");
+    return;
+  }
+  hasSubmitted = true;
+  const item = activeList[currentIndex];
+  const userAns = [...selectedOpts].sort().join("");
+  const correctAns = item.ans.split("").sort().join("");
+  const isCorrect = userAns === correctAns;
+
+  if (!records[item.id]) {
+    records[item.id] = { attempts: 0, wrongCount: 0, isWrong: false, lastAnswered: "" };
+  }
+  records[item.id].attempts += 1;
+  records[item.id].lastAnswered = new Date().toLocaleString();
+
+  const fbEl = document.getElementById("feedbackBox");
+  if (isCorrect) {
+    fbEl.className = "feedback show ok";
+    fbEl.textContent = `✅ 答對了！標準答案：(${correctAns})`;
+  } else {
+    records[item.id].wrongCount += 1;
+    records[item.id].isWrong = true;
+    fbEl.className = "feedback show err";
+    fbEl.textContent = `❌ 答錯了！你的選擇：(${userAns}) ｜ 標準答案：(${correctAns})（已自動收錄至錯題本）`;
+    document.getElementById("removeWrongBtn").style.display = "inline-block";
+  }
+
+  document.querySelectorAll(".option-item").forEach(el => {
+    const n = el.dataset.num;
+    if (correctAns.includes(n)) el.classList.add("correct");
+    else if (selectedOpts.has(n)) el.classList.add("incorrect");
+  });
+
+  saveState();
+}
+
+function nextQuestion() {
+  if (activeList.length === 0) return;
+  currentIndex = (currentIndex + 1) % activeList.length;
+  renderQuestion();
+}
+
+function prevQuestion() {
+  if (activeList.length === 0) return;
+  currentIndex = (currentIndex - 1 + activeList.length) % activeList.length;
+  renderQuestion();
+}
+
+function markAsMastered() {
+  if (activeList.length === 0) return;
+  const item = activeList[currentIndex];
+  if (records[item.id]) {
+    records[item.id].isWrong = false;
+    saveState();
+    document.getElementById("removeWrongBtn").style.display = "none";
+    if (currentMode === "wrong") {
+      applyFilter();
+    }
+  }
+}
+
+function toggleImportPanel() {
+  document.getElementById("importPanel").classList.toggle("show");
+}
+
+function toggleMistakeList() {
+  const card = document.getElementById("mistakeListCard");
+  const quiz = document.getElementById("quizContainer");
+  if (card.style.display === "none") {
+    card.style.display = "block";
+    quiz.style.display = "none";
+    renderMistakeList();
+  } else {
+    card.style.display = "none";
+    quiz.style.display = "block";
+  }
+}
+
+function renderMistakeList() {
+  const container = document.getElementById("mistakeListContainer");
+  const mistakes = allQuestions
+    .filter(q => records[q.id] && records[q.id].isWrong)
+    .sort((a, b) => (records[b.id].wrongCount || 0) - (records[a.id].wrongCount || 0));
+
+  if (mistakes.length === 0) {
+    container.innerHTML = "<p style='color:var(--muted);'>目前沒有錯題紀錄！</p>";
+    return;
+  }
+
+  container.innerHTML = mistakes.map((m, idx) => {
+    const r = records[m.id];
+    const optStr = m.opts.map((o, i) => `①②③④`[i] + o).join("　");
+    return `
+      <div class="mistake-list-item">
+        <div style="font-size:0.82rem;color:var(--danger);font-weight:700;">
+          #${idx + 1} ［${m.cat}］ 累計錯誤 ${r.wrongCount} 次 ｜ 正解：(${m.ans})
+        </div>
+        <div style="font-weight:600;margin:0.25rem 0;">${m.q}</div>
+        <div style="font-size:0.88rem;color:#475569;">${optStr}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+// 智慧解析貼上的題庫文字（支援有/無題號、跨行折行、全形符號與單複選）
+function parseAndImportText() {
+  const raw = document.getElementById("importTextArea").value.trim();
+  const cat = document.getElementById("importCatInput").value.trim() || "自訂匯入題庫";
+  if (!raw) { alert("請先貼上題目文字！"); return; }
+
+  // 1. 將跨行折行的題目合併成單行
+  const normalized = raw
+    .replace(/\r\n/g, "\n")
+    .replace(/\n+(?=(?:\d+[\.、\s]+)?(?:答案[：:]|【答案[：:])?\s*[\(（]?[1-4]{1,4}[\)）]?)/g, "\n")
+    .replace(/\n+(?!\s*(?:答案[：:]|【答案[：:]|[\(（]?[1-4]{1,4}[\)）]?|①|②|③|④))/g, " ");
+
+  const lines = normalized.split("\n").map(l => l.trim()).filter(Boolean);
+  let added = 0;
+
+  // 2. 支援有/無題號、有/無「答案：」、單選/複選、①②③④ 選項
+  const regex = /^(?:\|\s*)?(?:\d+[\.、\s]*)?(?:\|\s*)?(?:答案[：:]|【答案[：:])?\s*[\(（]?([1-4]{1,4})[\)）]?】?\s*(?:｜|\|)?\s*(.+?)①\s*(.+?)②\s*(.+?)③\s*(.+?)④\s*(.+?)(?:\s*\|)?$/;
+
+  lines.forEach((line, idx) => {
+    const cleanLine = line.replace(/\s+/g, " ").trim();
+    const m = cleanLine.match(regex);
+    if (m) {
+      const ans = m[1].trim();
+      const q = m[2].trim();
+      const opts = [m[3], m[4], m[5], m[6]].map(s => s.replace(/[。．\s]+$/, "").trim());
+      if (q && opts.every(Boolean)) {
+        const id = "imp-" + Date.now() + "-" + idx;
+        allQuestions.push({ id, cat, q, opts, ans });
+        added++;
+      }
+    }
+  });
+
+  if (added > 0) {
+    saveState();
+    refreshCategorySelect();
+    document.getElementById("importTextArea").value = "";
+    alert(`成功解析並匯入 ${added} 題至「${cat}」！`);
+    setMode("all");
+  } else {
+    alert("未能自動辨識題目格式。請確認每題包含答案如 (4) 或 答案：(4)，以及 ① ② ③ ④ 四個選項。");
+  }
+}
+
+function exportProgress() {
+  const payload = { exportedAt: new Date().toISOString(), questions: allQuestions, records };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "營甲題庫與錯題紀錄_" + new Date().toISOString().slice(0,10) + ".json";
+  a.click();
+}
+
+function importProgress(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (data.questions) allQuestions = data.questions;
+      if (data.records) records = data.records;
+      saveState();
+      refreshCategorySelect();
+      setMode("all");
+      alert("題庫與錯題紀錄已成功還原！");
+    } catch(err) {
+      alert("檔案格式錯誤！");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetMistakes() {
+  if (confirm("確定要清空所有錯題與作答紀錄嗎？（題庫題目會保留）")) {
+    records = {};
+    saveState();
+    setMode("all");
+  }
+}
+
+init();
+</script>
+</body>
+</html>
